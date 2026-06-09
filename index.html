@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UPC Barcode Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Retail UPC-A</p>
+        <h1>Barcode Generator</h1>
+      </div>
+      <div class="header-status" id="headerStatus">Ready</div>
+    </header>
+
+    <main class="workspace">
+      <section class="controls" aria-label="Barcode settings">
+        <form id="barcodeForm">
+          <label for="upcInput">UPC number</label>
+          <input
+            id="upcInput"
+            name="upc"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="03600029145 or 036000291452"
+            value="03600029145"
+          />
+          <p class="field-note">
+            Enter 11 digits to add the check digit automatically, or 12 digits to validate an existing UPC-A.
+          </p>
+
+          <div class="setting-row">
+            <label for="scaleRange">Barcode size</label>
+            <div class="range-wrap">
+              <input id="scaleRange" type="range" min="80" max="180" step="10" value="120" />
+              <output id="scaleValue" for="scaleRange">120%</output>
+            </div>
+          </div>
+
+          <label class="toggle-row" for="showText">
+            <input id="showText" type="checkbox" checked />
+            <span>Show numbers below barcode</span>
+          </label>
+
+          <button class="primary-action" type="submit">Generate barcode</button>
+        </form>
+
+        <div class="actions" aria-label="Barcode actions">
+          <button id="printButton" type="button">Print</button>
+          <button id="downloadSvgButton" type="button">Download SVG</button>
+          <button id="downloadPngButton" type="button">Download PNG</button>
+        </div>
+
+        <div class="result-details" id="resultDetails" aria-live="polite"></div>
+      </section>
+
+      <section class="preview-panel" aria-label="Generated barcode preview">
+        <div class="preview-shell">
+          <div class="barcode-preview" id="barcodePreview"></div>
+        </div>
+        <p class="preview-note" id="previewNote">
+          Keep a clear white margin around printed barcodes for the best scan.
+        </p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
